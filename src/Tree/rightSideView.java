@@ -1,0 +1,28 @@
+package Tree;
+import
+public class rightSideView {
+    public List<Integer> rightSideView(TreeNode root) {
+        List<Integer> result= new ArrayList<>();
+        Queue<TreeNode> q= new LinkedList<>();
+        if(root==null){
+            return result;
+        }
+        q.offer(root);
+        while(!q.isEmpty()){
+            int size= q.size();
+            for(int i=0; i<size; i++){
+                TreeNode curr = q.poll();
+                if(curr.left != null){
+                    q.offer(curr.left);
+                }
+                if(curr.right != null){
+                    q.offer(curr.right);
+                }
+                if(i==size-1){
+                    result.add(curr.val);
+                }
+            }
+        }
+        return result;
+    }
+}
